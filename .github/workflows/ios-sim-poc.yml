@@ -1,0 +1,51 @@
+name: ios-sim-poc
+on:
+  workflow_dispatch:
+
+jobs:
+  sim:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available | grep -m5 iPhone
+
+      - name: Build FlowCryptUIApplication for simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project FlowCrypt.xcodeproj -scheme FlowCryptUIApplication \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
+            build 2>&1 | tail -120
+
+      - name: Boot simulator, run P1/P2/P3, screenshot
+        run: |
+          set -eux
+          APP=$(find build/Build/Products -name 'FlowCryptUIApplication.app' | head -1)
+          echo "APP=$APP"
+          DEV=$(python3 -c "import json,subprocess; d=json.loads(subprocess.check_output(['xcrun','simctl','list','devices','available','-j'])); print([x['udid'] for v in d['devices'].values() for x in v if x.get('isAvailable') and 'iPhone' in x['name']][0])")
+          echo "DEV=$DEV"
+          xcrun simctl boot "$DEV" || true
+          xcrun simctl bootstatus "$DEV" -b || true
+          xcrun simctl install "$DEV" "$APP"
+          for c in P1 P2 P3; do
+            SIMCTL_CHILD_POC_CASE=$c xcrun simctl launch "$DEV" com.FlowCrypt.FlowCryptUIApplication || true
+            sleep 8
+            xcrun simctl io "$DEV" screenshot "$c.png" || true
+            xcrun simctl terminate "$DEV" com.FlowCrypt.FlowCryptUIApplication || true
+            sleep 1
+          done
+          ls -la *.png || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sim-shots
+          path: |
+            P1.png
+            P2.png
+            P3.png
