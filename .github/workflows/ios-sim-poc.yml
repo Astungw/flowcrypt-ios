@@ -46,8 +46,8 @@ jobs:
           xcrun simctl boot "$DEV" || true
           xcrun simctl bootstatus "$DEV" -b || true
           mkdir -p "$APP/Frameworks"
-          cp -R build/Build/Products/Debug-iphonesimulator/FlowCryptUI.framework "$APP/Frameworks/" || true
-          cp -R build/Build/Products/Debug-iphonesimulator/FlowCryptCommon.framework "$APP/Frameworks/" || true
+          cp -R build/Build/Products/Debug-iphonesimulator/*.framework "$APP/Frameworks/" 2>/dev/null || true
+          ls build/Build/Products/Debug-iphonesimulator/ | head -30 || true
           ls -la "$APP/Frameworks" || true
           xcrun simctl install "$DEV" "$APP"
           for c in P1 P2 P3; do
