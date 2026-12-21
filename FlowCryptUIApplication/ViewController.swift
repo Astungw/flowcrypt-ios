@@ -5,7 +5,7 @@ import UIKit
 final class ViewController: TableNodeViewController {
     private let payload: String
 
-    init() {
+    override init() {
         let c = ProcessInfo.processInfo.environment["POC_CASE"] ?? "P1"
         switch c {
         case "P2": payload = ViewController.p2
