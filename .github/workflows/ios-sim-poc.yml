@@ -64,6 +64,12 @@ jobs:
           ls -la ~/Library/Logs/DiagnosticReports 2>/dev/null | tail -5 || true
           cat ~/Library/Logs/DiagnosticReports/*.ips 2>/dev/null | head -80 || true
           xcrun simctl spawn "$DEV" log show --last 2m --style compact 2>/dev/null | grep -i -E "FlowCrypt|dyld|crash" | tail -40 || true
+          echo "== sim crash logs =="
+          find ~/Library/Developer/CoreSimulator/Devices/$DEV -name "*.ips" 2>/dev/null | head -5 || true
+          for f in $(find ~/Library/Developer/CoreSimulator/Devices/$DEV -name "*.ips" 2>/dev/null | head -2); do echo "== $f"; head -c 4000 "$f"; echo; done
+          echo "== console launch =="
+          SIMCTL_CHILD_POC_CASE=P1 timeout 15 xcrun simctl launch --console "$DEV" com.FlowCrypt.FlowCryptUIApplication 2>&1 | head -60 || true
+          xcrun simctl spawn "$DEV" log show --last 2m --style compact 2>/dev/null | grep -i -E "FlowCrypt|dyld|crash" | tail -40 || true
 
       - uses: actions/upload-artifact@v4
         if: always()
