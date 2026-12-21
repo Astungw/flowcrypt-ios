@@ -68,8 +68,14 @@ jobs:
           find ~/Library/Developer/CoreSimulator/Devices/$DEV -name "*.ips" 2>/dev/null | head -5 || true
           for f in $(find ~/Library/Developer/CoreSimulator/Devices/$DEV -name "*.ips" 2>/dev/null | head -2); do echo "== $f"; head -c 4000 "$f"; echo; done
           echo "== console launch =="
-          SIMCTL_CHILD_POC_CASE=P1 timeout 15 xcrun simctl launch --console "$DEV" com.FlowCrypt.FlowCryptUIApplication 2>&1 | head -60 || true
-          xcrun simctl spawn "$DEV" log show --last 2m --style compact 2>/dev/null | grep -i -E "FlowCrypt|dyld|crash" | tail -40 || true
+          (SIMCTL_CHILD_POC_CASE=P1 xcrun simctl launch --console "$DEV" com.FlowCrypt.FlowCryptUIApplication > console.log 2>&1 &) || true
+          sleep 12
+          echo "--- console.log ---"; head -80 console.log || true
+          echo "== flowcrypt crash files =="
+          ls -la ~/Library/Logs/DiagnosticReports/ 2>/dev/null | grep -i flowcrypt || true
+          for f in ~/Library/Logs/DiagnosticReports/*FlowCrypt* ~/Library/Logs/CoreSimulator/*/*FlowCrypt*; do [ -f "$f" ] && { echo "== $f"; head -c 3000 "$f"; echo; }; done 2>/dev/null || true
+          find ~/Library/Logs -maxdepth 4 -iname "*FlowCrypt*" 2>/dev/null | head || true
+          xcrun simctl spawn "$DEV" log show --last 2m --style compact --predicate 'process == "FlowCryptUIApplication"' 2>/dev/null | tail -60 || true
 
       - uses: actions/upload-artifact@v4
         if: always()
