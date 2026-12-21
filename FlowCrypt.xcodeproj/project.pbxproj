@@ -119,6 +119,8 @@
 		518257832BF2249C00B9ED06 /* RealmSwift in Embed Frameworks */ = {isa = PBXBuildFile; productRef = 518257812BF2249C00B9ED06 /* RealmSwift */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		51938DC1274CC291007AD57B /* MessageQuoteType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51938DC0274CC291007AD57B /* MessageQuoteType.swift */; };
 		51A1A12829070CDF007F1188 /* AsyncDisplayKit in Frameworks */ = {isa = PBXBuildFile; productRef = 51A1A12729070CDF007F1188 /* AsyncDisplayKit */; };
+		AAAAAAAA000000000000A001 /* AsyncDisplayKit in Frameworks */ = {isa = PBXBuildFile; productRef = 51A1A12729070CDF007F1188 /* AsyncDisplayKit */; };
+		AAAAAAAA000000000000A002 /* AsyncDisplayKit in Frameworks */ = {isa = PBXBuildFile; productRef = 51A1A12729070CDF007F1188 /* AsyncDisplayKit */; };
 		51B0C774272AB61000124663 /* StringTestExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51B0C773272AB61000124663 /* StringTestExtension.swift */; };
 		51B4AE51271444580001F33B /* PubKeyRealmObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51B4AE50271444580001F33B /* PubKeyRealmObject.swift */; };
 		51B4AE5327144E590001F33B /* PubKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51B4AE5227144E590001F33B /* PubKey.swift */; };
@@ -932,6 +934,7 @@
 			files = (
 				952687452A8A24C60005694B /* LetterAvatarKit in Frameworks */,
 				D28655982424D1BD0066F52E /* FlowCryptCommon.framework in Frameworks */,
+				AAAAAAAA000000000000A001 /* AsyncDisplayKit in Frameworks */,
 			);
 		};
 		D2531F2823FEEF52007E5198 /* Frameworks */ = {
@@ -940,6 +943,7 @@
 				9FBD69FA277B1E6C002FC602 /* Toast in Frameworks */,
 				95F55F9F2A7B8A720000E50F /* ProgressHUD in Frameworks */,
 				958A45A32B10E77F00FFBA56 /* SwiftSoup in Frameworks */,
+				AAAAAAAA000000000000A002 /* AsyncDisplayKit in Frameworks */,
 			);
 		};
 		D2A1D3B423FD64AB00D626D6 /* Frameworks */ = {
@@ -2422,6 +2426,7 @@
 			name = FlowCryptUI;
 			packageProductDependencies = (
 				952687442A8A24C60005694B /* LetterAvatarKit */,
+				51A1A12729070CDF007F1188 /* AsyncDisplayKit */,
 			);
 			productName = FlowCryptUI;
 			productReference = D204DB9E23FB35700083B9D6 /* FlowCryptUI.framework */;
@@ -2443,6 +2448,7 @@
 				9FBD69F9277B1E6C002FC602 /* Toast */,
 				95F55F9E2A7B8A720000E50F /* ProgressHUD */,
 				958A45A22B10E77F00FFBA56 /* SwiftSoup */,
+				51A1A12729070CDF007F1188 /* AsyncDisplayKit */,
 			);
 			productName = FlowCryptCommon;
 			productReference = D2531F2B23FEEF52007E5198 /* FlowCryptCommon.framework */;
