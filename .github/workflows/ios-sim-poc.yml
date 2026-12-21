@@ -18,6 +18,9 @@ jobs:
           xcodebuild -version
           xcrun simctl list devices available | grep -m5 iPhone
 
+      - name: Git rewrite ssh to https
+        run: git config --global url."https://github.com/".insteadOf "git@github.com:"
+
       - name: Build FlowCryptUIApplication for simulator
         run: |
           set -o pipefail
