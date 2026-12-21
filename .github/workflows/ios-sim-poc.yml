@@ -45,6 +45,10 @@ jobs:
           echo "DEV=$DEV"
           xcrun simctl boot "$DEV" || true
           xcrun simctl bootstatus "$DEV" -b || true
+          mkdir -p "$APP/Frameworks"
+          cp -R build/Build/Products/Debug-iphonesimulator/FlowCryptUI.framework "$APP/Frameworks/" || true
+          cp -R build/Build/Products/Debug-iphonesimulator/FlowCryptCommon.framework "$APP/Frameworks/" || true
+          ls -la "$APP/Frameworks" || true
           xcrun simctl install "$DEV" "$APP"
           for c in P1 P2 P3; do
             SIMCTL_CHILD_POC_CASE=$c xcrun simctl launch "$DEV" com.FlowCrypt.FlowCryptUIApplication || true
