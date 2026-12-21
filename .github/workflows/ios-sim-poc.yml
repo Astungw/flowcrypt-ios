@@ -9,6 +9,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Cache build
+        uses: actions/cache@v4
+        with:
+          path: build
+          key: xcode-build-${{ runner.os }}-${{ hashFiles('FlowCryptUIApplication/ViewController.swift', 'FlowCrypt.xcodeproj/project.pbxproj') }}
+          restore-keys: xcode-build-${{ runner.os }}-
+
       - name: Select newest Xcode
         run: |
           ls /Applications | grep -i xcode || true
@@ -47,6 +54,12 @@ jobs:
             sleep 1
           done
           ls -la *.png || true
+          echo "== app bundle =="
+          ls -la "$APP/Frameworks" 2>/dev/null || echo "no Frameworks dir in app bundle"
+          echo "== crash/logs =="
+          ls -la ~/Library/Logs/DiagnosticReports 2>/dev/null | tail -5 || true
+          cat ~/Library/Logs/DiagnosticReports/*.ips 2>/dev/null | head -80 || true
+          xcrun simctl spawn "$DEV" log show --last 2m --style compact 2>/dev/null | grep -i -E "FlowCrypt|dyld|crash" | tail -40 || true
 
       - uses: actions/upload-artifact@v4
         if: always()
