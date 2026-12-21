@@ -27,7 +27,7 @@ jobs:
           xcodebuild -project FlowCrypt.xcodeproj -scheme FlowCryptUIApplication \
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
-            build 2>&1 | tail -120
+            -jobs 3 build 2>&1 | tail -120
 
       - name: Boot simulator, run P1/P2/P3, screenshot
         run: |
