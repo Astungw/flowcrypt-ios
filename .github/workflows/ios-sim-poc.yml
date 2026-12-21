@@ -58,6 +58,22 @@ jobs:
             sleep 1
           done
           ls -la *.png || true
+          echo "== P3 early/late =="
+          SIMCTL_CHILD_POC_CASE=P3 xcrun simctl launch "$DEV" com.FlowCrypt.FlowCryptUIApplication || true
+          sleep 3
+          xcrun simctl io "$DEV" screenshot P3_early.png || true
+          sleep 5
+          xcrun simctl io "$DEV" screenshot P3_late.png || true
+          xcrun simctl terminate "$DEV" com.FlowCrypt.FlowCryptUIApplication || true
+          echo "== P1 video =="
+          xcrun simctl io "$DEV" recordVideo --codec=h264 P1_screen.mp4 &
+          REC=$!
+          sleep 2
+          SIMCTL_CHILD_POC_CASE=P1 xcrun simctl launch "$DEV" com.FlowCrypt.FlowCryptUIApplication || true
+          sleep 10
+          kill -INT $REC 2>/dev/null || true
+          sleep 2
+          ls -la P1_screen.mp4 || true
           echo "== app bundle =="
           ls -la "$APP/Frameworks" 2>/dev/null || echo "no Frameworks dir in app bundle"
           echo "== crash/logs =="
@@ -85,3 +101,6 @@ jobs:
             P1.png
             P2.png
             P3.png
+            P3_early.png
+            P3_late.png
+            P1_screen.mp4
